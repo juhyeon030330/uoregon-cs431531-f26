@@ -1,0 +1,111 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt} 
+
+
+\setlength{\columnsep}{0.3in}
+
+\title{\textbf{Performance Analysis of Parallel Pi Calculation on Talapas - CS431 hw1}}
+\author{Juhyeon Lee}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+This report explores two methods for calculating the value of $\pi$: the integration method and the Monte Carlo method. All benchmarks were executed on the Talapas HPC cluster. For each input value, 20 independent runs were performed and averaged to ensure reliability.
+
+\section{Implementation Details}
+One serial baseline and four parallel variants were implemented using OpenMP:
+
+\begin{enumerate}
+    \setcounter{enumi}{-1}
+    \item \textbf{Integration (Serial):} Serves as the baseline sequential implementation.
+    \item \textbf{Integration + Critical:} Uses a \texttt{\#pragma omp critical} block to safely accumulate the calculated areas of divided intervals.
+    \item \textbf{Integration + Atomic:} Uses \texttt{\#pragma omp atomic} for accumulation. Offers lighter synchronization than a critical section.
+    \item \textbf{Integration + Reduction:} Uses the built-in \texttt{reduction(+:pi)} clause to minimize synchronization overhead.
+    \item \textbf{Monte Carlo + Reduction:} Implements a Monte Carlo simulation using the \texttt{reduction(+:count)} clause. Thread safety is ensured by using \texttt{rand\_r()}. It uses \texttt{ReadTSC()} to read the CPU clock cycle count and uses it as the seed.
+\end{enumerate}
+
+\subsection{Experimental Design}
+\begin{enumerate}
+    \item \textbf{Performance and Scalability:} 
+    The first experiment assesses the time it took for each configuration. It fixes the workload size at $1,000,000$ steps while varying the thread count across $1, 2, 4, 8,$ and $16$. 
+    
+    \item \textbf{Precision and Accuracy:} 
+    The second experiment fixes the thread count at $8$ while scaling the input size exponentially from $1$ to $100,000,000$. This setup focuses on the precision of the two distinct mathematical approaches, rather than comparing parallelization methods.
+\end{enumerate}
+
+\section{Results}
+
+\subsection{Experiment 1: Performance and Scalability}
+Whether it is the Integration method or the Monte Carlo method, using reduction gives the best results. On 16 threads, it is 200 to 600 times faster than using atomic or critical, and about three times faster than the serial method. Compared with the serial baseline, using reduction becomes faster starting from around 4 threads. Only for the ones using reduction, when the thread count is doubled, the execution time halves; this linear pattern holds for the entire range of the experiment.
+
+Using atomic or critical actually increases the execution time. As the number of threads increases, the rate of increase for the execution time slows down. Additionally, using \texttt{\#pragma omp critical} is two to three times slower than using \texttt{\#pragma omp atomic}. 
+
+\subsection{Experiment 2: Precision and Accuracy}
+With 1 step/guess, the Monte Carlo method produces less error. However, this trend is quickly reversed. At an input size of 10, the Integration method is already about 4 times more precise than the Monte Carlo method, and at 100,000,000 steps, it becomes approximately $10^7$ times more accurate.
+
+\section{Conclusion}
+Using \texttt{\#pragma omp parallel reduction} provided the best performance compared to both the serial version and the variants using \texttt{\#pragma omp atomic} or \texttt{critical}. Furthermore, the results demonstrate that the integration method is more precise than the Monte Carlo method as the input size scales.
+
+
+\begin{table}[h]
+\centering
+\caption{Average Execution Time (seconds) Across Threads}
+\label{tab:results}
+\small
+\begin{tabular}{rccccc}
+\toprule
+\textbf{T}& \textbf{Serial} & \textbf{Crit.} & \textbf{Atom.} & \textbf{Reduc.} & \textbf{M.C.} \\
+\midrule
+1  & 0.0030 & 0.0072 & 0.0076 & 0.0078 & 0.0125 \\
+2  & 0.0030 & 0.0714 & 0.0305 & 0.0039 & 0.0063 \\
+4  & 0.0030 & 0.2398 & 0.0716 & 0.0020 & 0.0031 \\
+8  & 0.0031 & 0.2633 & 0.0958 & 0.0010 & 0.0016 \\
+16 & 0.0030 & 0.3326 & 0.1088 & 0.0005 & 0.0009 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{20-Run Average Absolute Error Across Input Scales ($N$)}
+\label{tab:precision}
+\small
+\begin{tabular}{rcc}
+\toprule
+\textbf{Steps ($N$)} & \textbf{Integration} & \textbf{Monte Carlo} \\
+\midrule
+1         & $3.14e+00$ & $1.77e+00$ \\
+10        & $1.05e-01$ & $4.43e-01$ \\
+100       & $3.32e-03$ & $1.55e-01$ \\
+1000      & $1.05e-04$ & $3.22e-02$ \\
+10000     & $3.33e-06$ & $1.01e-02$ \\
+100000    & $1.05e-07$ & $4.00e-03$ \\
+1000000   & $3.29e-09$ & $1.28e-03$ \\
+10000000  & $8.98e-11$ & $3.93e-04$ \\
+100000000 & $1.02e-11$ & $1.06e-04$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{pi_performance_scaling.pdf}
+    \caption{Performance scaling comparison across thread counts (20-run average).}
+    \label{fig:scaling}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{pi_precision_comparison.pdf}
+    \caption{Absolute error comparison across varying input scales ($N$).}
+    \label{fig:precision}
+\end{figure}
+
+\end{document}
