@@ -1,0 +1,472 @@
+========================================================
+ EXPERIMENT 1: OMP_PROC_BIND = close
+========================================================
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=1
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0432725 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.301863 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.133733 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0340395 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.347448 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.123772 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.030232 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.459668 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.157186 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0314743 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.444196 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.175007 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0295639 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.366629 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.134041 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=2
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0342173 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.264241 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0920984 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0315991 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.315096 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.095615 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0510678 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.394017 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.144066 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.031105 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.346943 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.147985 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0286084 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.327612 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0958528 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=4
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0325973 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.333487 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0870311 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0524211 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.460565 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.101672 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0441774 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.405612 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.14114 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0307721 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.313396 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.101731 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0317371 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.267961 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0965891 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=8
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0316721 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.345232 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0936416 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0512459 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.416323 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.145201 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0314696 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.399737 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.119093 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0314422 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.365675 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0966921 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0331646 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.369271 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0827865 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=16
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0502366 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.272592 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0457891 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0314533 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.299789 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0596065 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0308095 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.255648 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0444103 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0314517 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.226563 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0453465 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0397574 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.244392 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0659327 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=32
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0310312 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.173089 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0205978 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0324225 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.178421 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0251127 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0308915 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.20377 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0242844 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0288502 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.175222 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0209773 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0333515 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.190356 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0206847 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=64
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0470532 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0881899 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0184032 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.031729 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0883573 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.01553 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0319315 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0908097 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0160883 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0523592 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0909514 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0165376 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.038368 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0870671 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0162081 (s)
+Pass
+
+========================================================
+ EXPERIMENT 2: OMP_PROC_BIND = spread
+========================================================
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=1
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0325417 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.366507 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.124127 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0516737 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.436859 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.167769 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0322875 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.442511 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.174631 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0398402 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.34412 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.124921 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0467439 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.299318 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.127559 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=2
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0385026 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.249733 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0649311 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297828 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.310015 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0918558 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0304049 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.248146 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0641957 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0332353 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.253085 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0559665 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0518391 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.275408 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0642453 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=4
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0363286 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.198906 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0361939 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0320832 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.195587 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0331367 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0320821 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.182536 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0299809 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.034484 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.221699 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0360539 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0326948 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.198014 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0286153 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=8
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0325699 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.109482 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0192428 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0518846 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.120883 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0220268 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0374918 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.108929 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0186731 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0320112 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.114297 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0192353 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297192 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.126284 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0208941 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=16
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0328791 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.098402 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0167807 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.040569 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0972918 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0171515 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0330615 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0998674 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0165976 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298423 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.101712 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0156224 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0510362 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.102305 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0164913 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=32
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0318547 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0933644 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0160942 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.033076 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.091599 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0155034 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0526825 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0955621 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0184606 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0316218 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0940403 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0158005 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0314973 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.091806 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0158563 (s)
+Pass
+--------------------------------------------------------
+Running with OMP_NUM_THREADS=64
+--------------------------------------------------------
+[Run 1]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0363202 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0921118 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0179421 (s)
+Pass
+[Run 2]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0413411 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0879785 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.015289 (s)
+Pass
+[Run 3]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0322739 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0897657 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0156106 (s)
+Pass
+[Run 4]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0302777 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0905966 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0193912 (s)
+Pass
+[Run 5]
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0285472 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0906355 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0158629 (s)
+Pass
+========================================================
+ All Experiments Completed Successfully!
+========================================================

@@ -1,0 +1,123 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{float}
+
+\captionsetup[table]{skip=4pt}
+\captionsetup[figure]{skip=4pt}
+
+\setlength{\columnsep}{0.3in}
+
+\title{\textbf{Algorithmic Analysis of Parallel Prefix Sum on Talapas}}
+\author{Juhyeon Lee}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Prefix sum is a data structure technique or pattern such that each number in the prefix sum array represents the total sum of all elements from the start of the original array up to that index.
+
+This report evaluates three prefix sum implementations for an array size of $N = 33,554,432$ ($2^{25}$) elements on the University of Oregon \texttt{Talapas} HPC cluster. We investigate OpenMP thread binding policies (\texttt{OMP\_PROC\_BIND}), place partitioning strategies (\texttt{OMP\_PLACES}), and hardware thread scaling across $10, 20, 30, 40,$ and $50$ cores.
+
+\section{Algorithmic Implementations}
+We benchmarked three distinct algorithmic strategies:
+\begin{enumerate}
+    \setcounter{enumi}{-1}
+    \item \textbf{Serial Baseline:} An iterative, single-threaded prefix computation executing $N-1$ integer additions in linear sequential time complexity.
+    \item \textbf{Parallel Algorithm 1:} A synchronized parallel algorithm requiring $\lceil \log_2 N \rceil$ steps with doubling strides. It takes a total of $O(N \log N)$ operations.
+    \item \textbf{Parallel Algorithm 2:} A two-phase, tree-based parallel algorithm consisting of an up-sweep phase followed by a down-sweep distribution phase. It takes $2(N-1)$ total operations.
+\end{enumerate}
+
+\section{Experimental Setup}
+Experiments were conducted on the University of Oregon’s Talapas high-performance computing cluster. All benchmarks were executed on a single compute node and used a maximum of 50 threads. The input array size was fixed at 33,554,322 elements. Random seed for generating the intial array was fixed to 42.
+
+The three varients explored are those listed below, each with 5 differnt possible options.
+\begin{itemize}
+    \item \textbf{\texttt{OMP\_PROC\_BIND}:} \texttt{true}, \texttt{false}, \texttt{master}, \texttt{close}, and \texttt{spread}.
+    \item \textbf{\texttt{OMP\_PLACES}:} \texttt{threads}, \texttt{cores}, \texttt{sockets}, \texttt{ll\_caches}, and \texttt{numa\_domains}.
+    \item \textbf{Thread Scaling:} $10, 20, 30, 40,$ and $50$ hardware threads.
+\end{itemize}
+
+\section{Results \& Performance Analysis}
+
+\subsection{Comparing serial, n log n method, 2(n-1) method}
+Figure~\ref{fig:method_comp} compares the scaling behavior of the three prefix sum variants with these fixed values: \texttt{OMP\_PROC\_BIND=close} and \texttt{OMP\_PLACES=threads}. 
+
+The $2(N-1)$ work-efficient algorithm significantly outperforms the $O(N \log N)$ algorithm across all thread counts. And it was able to beat the serial version starting from 30 threads. At $50$ threads, $2(N-1)$ achieves an execution time of $0.0131$\,s, yielding a $2.15\times$ speedup over the single-threaded serial baseline ($0.0282$\,s). Conversely, the $O(N \log N)$ algorithm exhibits poor results, performing $2.56\times$ slower than the sequential code.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{prefix_methods_comparison.pdf}
+  \caption{Scaling comparison between Serial $O(N-1)$, Parallel $O(N \log N)$, and Parallel $2(N-1)$ (\texttt{OMP\_PROC\_BIND=close}, \texttt{OMP\_PLACES=threads}).}
+  \label{fig:method_comp}
+\end{figure}
+
+\subsection{OMP\_PROC\_BIND Comparison}
+
+\begin{table}[H]
+\centering
+\caption{$2(N-1)$ Prefix Sum Execution Times (s) across Bind Modes (\texttt{OMP\_PLACES = cores})}
+\label{tab:bind_table}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Threads} & \textbf{\texttt{true}} & \textbf{\texttt{false}} & \textbf{\texttt{master}} & \textbf{\texttt{close}} & \textbf{\texttt{spread}} \\
+\midrule
+10 & 0.0624 & 0.0199 & 3.0580 & 0.0607 & 0.0175 \\
+20 & 0.0274 & 0.0170 & 6.4095 & 0.0275 & 0.0144 \\
+30 & 0.0168 & 0.0157 & 9.6150 & 0.0154 & 0.0124 \\
+40 & 0.0150 & 0.0166 & 12.9853 & 0.0143 & 0.0164 \\
+50 & 0.0152 & 0.0163 & 16.5016 & 0.0136 & 0.0157 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{prefix_filtered_binds_2n1.pdf}
+    \caption{$2(N-1)$ execution scaling across non-master bind modes vs.\ Serial Baseline (\texttt{OMP\_PLACES = cores}).}
+    \label{fig:filtered_binds}
+\end{figure}
+
+The table and the figure shows binding 5 binding options and OMP\_PLACES is fixed to cores. The binding Master takes significantly more time than other options as seen in the table. So, in the graph below, the line for master was removed for better visual comparison of the other four binding options.
+For thread number 10 to about 25, False and Close performed better than others. However starting from about 30 or 35 threads, True and Close started to become slightly better than other options. But as the number got near to 50 threads all the options except for Master, started to converge to a similar value. 
+
+\subsection{OMP\_PLACES Comparison}
+
+\begin{table}[H]
+\centering
+\caption{$2(N-1)$ Execution Times (s) across Places (\texttt{OMP\_PROC\_BIND = close})}
+\label{tab:places_table}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Threads} & \textbf{threads} & \textbf{cores} & \textbf{sockets} & \textbf{ll\_caches} & \textbf{numa} \\
+\midrule
+10 & 0.0604 & 0.0607 & 0.0257 & 0.0625 & 0.0644 \\
+20 & 0.0279 & 0.0275 & 0.0287 & 0.0282 & 0.0276 \\
+30 & 0.0151 & 0.0154 & 0.0188 & 0.0158 & 0.0162 \\
+40 & 0.0146 & 0.0143 & 0.0220 & 0.0142 & 0.0146 \\
+50 & 0.0131 & 0.0136 & 0.0157 & 0.0135 & 0.0137 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{prefix_places_comparison_2n1.pdf}
+    \caption{$2(N-1)$ execution scaling across different \texttt{OMP\_PLACES} options (\texttt{OMP\_PROC\_BIND = close}).}
+    \label{fig:places_comp}
+\end{figure}
+
+For the second experiment, we compared five options of OPM\_PLACES. Four of the options: threads, cores, ll\_caches, nume\_domains, showed similar behavior. There was a big decrease in time when thread number changed from 10 to 20. After that, there still was a speed up, but the decrease of executions time decreased as we introduced more threads up to 50. The option: Socket showed an interesting up and down behavior. It did seem to get generally faster with more threads. 
+
+\end{document}

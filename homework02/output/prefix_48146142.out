@@ -1,0 +1,1006 @@
+========================================================
+ Starting Full OpenMP Sweep: Bind x Places x Threads
+========================================================
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: threads | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0320358 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.252799 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0626905 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: threads | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.032375 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.172847 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0270076 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: threads | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297095 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.118634 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0164606 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: threads | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0300462 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0864134 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0148738 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: threads | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0302358 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0757897 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0136091 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: cores | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0307068 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.250324 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0624424 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: cores | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0322128 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.173932 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0273533 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: cores | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.030095 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.120515 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0168429 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: cores | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0285256 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0877698 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0150094 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: cores | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298003 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0742824 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0151571 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: sockets | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0307611 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.155792 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0232455 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: sockets | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0290899 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.162805 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0302853 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: sockets | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0303432 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.128292 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0195113 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: sockets | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.030388 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.101383 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0151572 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: sockets | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0299302 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.124307 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0449538 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: ll_caches | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0300523 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.250356 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0622658 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: ll_caches | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0295468 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.172093 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0274673 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: ll_caches | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0304278 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.120787 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0164955 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: ll_caches | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297218 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0876045 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.014833 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: ll_caches | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298525 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0755822 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0138371 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: numa_domains | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0304009 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.250724 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0627279 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: numa_domains | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0241558 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.16897 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0257665 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: numa_domains | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0242429 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.119376 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0148394 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: numa_domains | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0241186 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0902959 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0135428 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: true | PLACES: numa_domains | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0241994 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0766752 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0120757 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: threads | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0244409 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.172994 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0237745 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: threads | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0242603 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.22302 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0275635 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: threads | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0244117 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.191448 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0192381 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: threads | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0242715 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.277677 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0246347 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: threads | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.024317 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.261267 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0154312 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: cores | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0246729 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.151206 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0199246 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: cores | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0246998 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.131189 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.017041 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: cores | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0255797 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.213855 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0156799 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: cores | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0277603 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.283168 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0166384 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: cores | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0252415 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.272776 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0163288 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: sockets | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0356643 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.149851 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.022944 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: sockets | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0243684 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.287462 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0352258 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: sockets | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0248408 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.248746 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0180753 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: sockets | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0254172 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.301457 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0169253 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: sockets | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0245048 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.270893 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0155722 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: ll_caches | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0281167 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.197828 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0264215 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: ll_caches | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0273431 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.230247 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0174561 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: ll_caches | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0246008 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.330923 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0184298 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: ll_caches | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0252077 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.343347 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0185895 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: ll_caches | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0269988 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.253037 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0153836 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: numa_domains | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0249536 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.167606 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0237625 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: numa_domains | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0286027 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.274047 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0181631 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: numa_domains | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0249448 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.321147 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0142614 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: numa_domains | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298245 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.241547 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.017158 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: false | PLACES: numa_domains | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0294767 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.195047 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0181281 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: threads | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.023735 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 4.82623 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 3.06211 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: threads | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.027906 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 9.86113 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 6.41402 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: threads | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0260252 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 14.8236 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 9.76603 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: threads | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0240817 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 19.6387 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 13.1203 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: threads | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0240622 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 24.7844 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 16.3479 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: cores | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.028195 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 4.80375 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 3.05796 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: cores | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0245695 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 9.71577 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 6.40952 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: cores | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.026019 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 14.8114 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 9.61503 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: cores | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297258 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 19.6587 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 12.9853 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: cores | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0272039 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 24.8016 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 16.5016 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: sockets | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0249066 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.176943 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0324581 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: sockets | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0283919 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.140264 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0172414 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: sockets | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0290726 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.649493 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0285557 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: sockets | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0300689 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.765572 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.444757 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: sockets | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0318021 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.898731 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.554854 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: ll_caches | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0284078 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 4.76716 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 3.08748 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: ll_caches | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0276255 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 9.71415 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 6.42245 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: ll_caches | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0274311 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 14.8104 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 9.75955 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: ll_caches | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0265949 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 19.6436 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 12.9757 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: ll_caches | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0266903 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 24.7689 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 16.1824 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: numa_domains | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0274291 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 4.79008 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 3.06958 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: numa_domains | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0276784 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 9.72933 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 6.4346 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: numa_domains | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0268403 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 14.7987 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 9.76192 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: numa_domains | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0285705 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 19.645 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 13.0838 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: master | PLACES: numa_domains | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.026397 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 24.788 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 16.1962 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: threads | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0268015 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.239624 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0604157 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: threads | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0265993 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.162295 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0279076 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: threads | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0262973 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.11085 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0150545 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: threads | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0263179 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0808798 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0145864 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: threads | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0261589 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0724161 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0130961 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: cores | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0280465 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.23973 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0607389 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: cores | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0262603 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.163246 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0274765 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: cores | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0255333 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.112337 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.015375 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: cores | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0267173 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0832388 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0143248 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: cores | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0279062 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0752371 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0135962 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: sockets | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0307715 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.141432 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.025718 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: sockets | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0310003 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.169544 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0286553 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: sockets | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0306208 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.126198 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0187961 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: sockets | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0312565 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.109669 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0220174 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: sockets | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298927 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.09987 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0156539 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: ll_caches | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298636 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.24689 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.062476 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: ll_caches | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297257 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.169649 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0282412 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: ll_caches | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0300933 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.116324 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0157674 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: ll_caches | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298431 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0862357 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0142053 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: ll_caches | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0299927 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.072628 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0134784 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: numa_domains | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0289845 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.244458 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0643561 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: numa_domains | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0299294 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.167053 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.027591 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: numa_domains | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297584 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.11579 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0161914 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: numa_domains | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0301604 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0835914 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0145584 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: close | PLACES: numa_domains | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0300963 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0761239 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0137271 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: threads | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0294714 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0895131 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0177609 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: threads | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0302925 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0795871 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0143268 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: threads | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0290822 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0784908 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0122054 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: threads | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.024583 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0991547 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0166066 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: threads | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0304573 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0979428 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0153144 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: cores | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0299258 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0925659 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.017539 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: cores | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.030203 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0815603 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0143833 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: cores | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.029238 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0813946 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0123775 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: cores | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0304345 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.100091 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.016402 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: cores | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0295358 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.098587 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.015712 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: sockets | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0302234 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.133738 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0259118 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: sockets | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0300728 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.153995 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0298802 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: sockets | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0293131 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.123081 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0188891 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: sockets | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297229 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.104042 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0174472 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: sockets | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0238801 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.102216 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0156201 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: ll_caches | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0296424 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0917736 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0187243 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: ll_caches | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298094 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0803813 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0156223 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: ll_caches | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0300104 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.080477 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0129406 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: ll_caches | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0287935 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.097445 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0163156 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: ll_caches | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0299948 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.097028 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0158333 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: numa_domains | THREADS: 10
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0301258 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0945209 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0193866 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: numa_domains | THREADS: 20
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0242225 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0806795 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0157417 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: numa_domains | THREADS: 30
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0297708 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0809815 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0126996 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: numa_domains | THREADS: 40
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0295587 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0990867 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0648795 (s)
+Pass
+--------------------------------------------------------
+CONFIG -> BIND: spread | PLACES: numa_domains | THREADS: 50
+--------------------------------------------------------
+Time to do O(N-1) prefix sum on a 33554432 elements: 0.0298937 (s)
+Time to do O(NlogN) //prefix sum on a 33554432 elements: 0.0962589 (s)
+Pass
+Time to do 2(N-1) //prefix sum on a 33554432 elements: 0.0153782 (s)
+Pass
+========================================================
+ All 125 Experiments Completed Successfully!
+========================================================
