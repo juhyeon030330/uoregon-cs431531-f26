@@ -3,7 +3,7 @@ cc = gcc
 sources = main.c mmio.c common.c
 objects = $(addsuffix .o, $(basename $(sources)))
 
-flags = -g -std=c11 -fopenmp
+flags = -g -std=c11 -fopenmp -lm
 
 target = spmv
 

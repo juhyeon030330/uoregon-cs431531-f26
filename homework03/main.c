@@ -3,6 +3,7 @@
 #include <string.h>
 #include <assert.h>
 #include <omp.h>
+#include <math.h>
 #include "main.h"
 
 #define MAX_FILENAME 256
@@ -349,7 +350,63 @@ void convert_coo_to_csr(int* row_ind, int* col_ind, double* val,
                         double** csr_vals)
 
 {
+    *csr_row_ptr = (unsigned int*) calloc(m + 1, sizeof(unsigned int));
+    *csr_col_ind = (unsigned int*) malloc(sizeof(unsigned int) * (nnz));
+    *csr_vals = (double*) malloc(sizeof(double) * (nnz));
+    unsigned int* row_offsets = (unsigned int*) malloc(sizeof(unsigned int) * m);
+    #pragma omp parallel
+    {
+        int x;
+        #pragma omp for private(x)
+        for (int i = 0; i < nnz; i++) {
+            x = row_ind[i];
+            #pragma omp atomic
+            (*csr_row_ptr)[x] += 1;
+        }
+
+        // copied homework 2 second prefix sum
+        unsigned int* prefix = *csr_row_ptr;
+        int n = m + 1;
+        for (int i = 2; i <= n; i *= 2) {
+            #pragma omp for
+            for (int j = i - 1; j < n; j += i) {
+                prefix[j] += prefix[j - i/2];
+            }
+        }
+        int i = log2(n/3);
+        #pragma omp barrier
+        for (i = 1 << i; i > 0; i /= 2) {
+            #pragma omp for
+            for (int j = 3 * i - 1; j < n; j += i*2) {
+                prefix[j] += prefix[j - i];
+            }
+        }
+
+        // calculate col and val position
+        #pragma omp for
+        for (int i = 0; i < m; i++) {
+            row_offsets[i] = (*csr_row_ptr)[i];
+        }
+        #pragma omp for
+        for (int i = 0; i < nnz; i++) {
+            int row = row_ind[i] - 1;
+            unsigned int dest;
+            
+            #pragma omp atomic capture
+            {
+                dest = row_offsets[row];
+                row_offsets[row]++;
+            }
+
+            (*csr_col_ind)[dest] = col_ind[i] - 1;
+            (*csr_vals)[dest]    = val[i];
+        }  
+    }
+    free(row_offsets);
 }
+
+
+
 
 /* Reads in a vector from file.
    input parameters:
@@ -395,6 +452,22 @@ void spmv_coo(unsigned int* row_ind, unsigned int* col_ind, double* vals,
               int m, int n, int nnz, double* vector_x, double *res, 
               omp_lock_t* writelock)
 {
+    for (int i = 0; i < m; i++) {
+        res[i] = 0.0;
+    }
+
+    int col, row;
+    double computed_value;
+    #pragma omp parallel for private(col, row, computed_value)
+    for (int i = 0; i < nnz; i++) {
+        col = col_ind[i] - 1;
+        computed_value = vals[i] * vector_x[col];
+
+        row = row_ind[i] - 1;
+        omp_set_lock(&writelock[row]);
+        res[row] += computed_value;
+        omp_unset_lock(&writelock[row]);
+    }
 }
 
 
@@ -405,6 +478,20 @@ void spmv(unsigned int* csr_row_ptr, unsigned int* csr_col_ind,
           double* csr_vals, int m, int n, int nnz, 
           double* vector_x, double *res)
 {
+    for (int i = 0; i < m; i++) {
+        res[i] = 0.0;
+    }
+
+    #pragma omp parallel for
+    for (int row = 0; row < m; row++) {
+        double sum = 0.0;
+        for (int j = csr_row_ptr[row]; j != csr_row_ptr[row + 1];j++) {
+            int col = csr_col_ind[j];
+            double val = csr_vals[j];
+            sum += val * vector_x[col];
+        }
+        res[row] = sum;
+    }
 }
 
 
@@ -413,6 +500,19 @@ void spmv(unsigned int* csr_row_ptr, unsigned int* csr_col_ind,
 void spmv_coo_ser(unsigned int* row_ind, unsigned int* col_ind, double* vals, 
                   int m, int n, int nnz, double* vector_x, double *res)
 {
+    for (int i = 0; i < m; i++) {
+        res[i] = 0.0;
+    }
+
+    int col, row;
+    double computed_value;
+    for (int i = 0; i < nnz; i++) {
+        col = col_ind[i] - 1;
+        computed_value = vals[i] * vector_x[col];
+
+        row = row_ind[i] - 1;
+        res[row] += computed_value;
+    }
 }
 
 
@@ -423,6 +523,19 @@ void spmv_ser(unsigned int* csr_row_ptr, unsigned int* csr_col_ind,
               double* csr_vals, int m, int n, int nnz, 
               double* vector_x, double *res)
 {
+    for (int i = 0; i < m; i++) {
+        res[i] = 0.0;
+    }
+
+    for (int row = 0; row < m; row++) {
+        double sum = 0.0;
+        for (int j = csr_row_ptr[row]; j != csr_row_ptr[row + 1];j++) {
+            int col = csr_col_ind[j];
+            double val = csr_vals[j];
+            sum += val * vector_x[col];
+        }
+        res[row] = sum;
+    }
 }
 
 

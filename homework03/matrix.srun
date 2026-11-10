@@ -1,0 +1,45 @@
+#!/bin/bash
+#SBATCH --account=cis431_531            ### your ‘charge’ account 
+#SBATCH --partition=compute             ### queue to submit to
+#SBATCH --job-name=sparse_matrix_mult   ### job name
+#SBATCH --output=output/result_%A.out   ### file in which to store job stdout
+#SBATCH --error=output/result_%A.err    ### file in which to store job stderr
+#SBATCH --time=00:25:00                 ### wall-clock time limit, in minutes
+#SBATCH --mem=16000M                    ### memory limit per node (K|M|G|T)
+#SBATCH --nodes=1                       ### number of nodes to use
+#SBATCH --ntasks-per-node=1             ### number of MPI tasks per node
+#SBATCH --cpus-per-task=16              ### number of CPUs for each task
+
+export OMP_DISPLAY_ENV='false'
+
+DATA_FILE="results.csv"
+echo "Threads,COO_SpMV,CSR_SpMV,COO_Ser,CSR_Ser" > $DATA_FILE
+
+echo "========================================================"
+echo " Start of Experiment "
+echo "========================================================"
+
+for core in {1..16}; do
+    export OMP_NUM_THREADS=$core
+    echo "Running with $core threads..."
+    
+output=$(./spmv cant/cant.mtx cant/b.mtx ./myans.mtx)
+    
+    # Extract timing values
+    read coo_time csr_time coo_ser csr_ser < <(echo "$output" | awk '
+        BEGIN { c_t=""; c_s=""; s_c=""; s_s="" }
+        # Match exact lines for SpMV (ensuring third column exists and is numeric)
+        $1 == "COO" && $2 == "SpMV" && $3 ~ /^[0-9.]+/ { c_t = $3 }
+        $1 == "CSR" && $2 == "SpMV" && $3 ~ /^[0-9.]+/ { c_s = $3 }
+        # Match exact lines for Serial
+        $1 == "COO" && $2 == "SpMV" && $3 == "Serial" { s_c = $4 }
+        $1 == "CSR" && $2 == "SpMV" && $3 == "Serial" { s_s = $4 }
+        END { print c_t, c_s, s_c, s_s }
+    ')
+
+    echo "$core,$coo_time,$csr_time,$coo_ser,$csr_ser" >> $DATA_FILE
+done
+
+echo "========================================================"
+echo " End of Experiment. Data saved to $DATA_FILE"
+echo "========================================================"
