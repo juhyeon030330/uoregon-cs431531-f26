@@ -30,7 +30,7 @@ In this report, we evaluate GPU implementations of Sparse Matrix-Vector Multipli
 \begin{enumerate}
     \item \textbf{CSR SpMV Kernel (\texttt{spmv\_kernel}):} One thread block was assigned to compute the intermediate products for a row of the \texttt{cant} matrix. Those values where put into shared memory and was aggregated using the sequential addressing method to avoid bank conflicts.
     \item \textbf{ELL SpMV Kernel (\texttt{spmv\_kernel\_ell}):} The indexing was a little different from the CSR Kernel but the code was mostly the same.
-    \item \textbf{CPU Reference Baseline (\texttt{spmv}):} This version used two OpenMP parallel loops: one to initialize the output vector to zero and another to compute each row's dot product. The partial sum was computed simply is a sequential manner.
+    \item \textbf{CPU Reference Baseline (\texttt{spmv}):} This version used two OpenMP parallel loops: one to initialize the output vector to zero and another to compute each row's dot product. The partial sum was computed simply in a sequential manner.
 \end{enumerate}
 
 \section{Experimental Setup}
