@@ -1,0 +1,530 @@
+Host: n0301.talapas.uoregon.edu
+GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-b0c9f0ac-23eb-e263-c5b4-d89b819e2dd4)
+>>> THREADS PER BLOCK: 1 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 4.903580
+  Pinned Device to Host bandwidth (GB/s): 18.163199
+  Pinned Device to Host bandwidth (GB/s): 16.820499
+  Pinned Device to Host bandwidth (GB/s): 11.991359
+  Exec time (per itr): 0.00055739 s
+  Pinned Host to Device bandwidth (GB/s): 1.861320
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.081581
+  Pinned Device to Host bandwidth (GB/s): 18.508359
+  Pinned Device to Host bandwidth (GB/s): 12.168940
+  Exec time (per itr): 0.00118950 s
+  Pinned Host to Device bandwidth (GB/s): 1.761764
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.195589e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		1.045045
+Convert		0.029700
+CPU SpMV	0.091938
+GPU Alloc	0.331526
+GPU SpMV	0.055762
+GPU ELL SpMV	0.118970
+Store		0.032741
+>>> EXIT CODE (1): 0 <<<
+>>> THREADS PER BLOCK: 2 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 4.268179
+  Pinned Device to Host bandwidth (GB/s): 18.074724
+  Pinned Device to Host bandwidth (GB/s): 17.086139
+  Pinned Device to Host bandwidth (GB/s): 12.892444
+  Exec time (per itr): 0.00039271 s
+  Pinned Host to Device bandwidth (GB/s): 1.878565
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.074603
+  Pinned Device to Host bandwidth (GB/s): 19.058414
+  Pinned Device to Host bandwidth (GB/s): 13.186444
+  Exec time (per itr): 0.00064413 s
+  Pinned Host to Device bandwidth (GB/s): 1.860211
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.841790e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.992220
+Convert		0.028857
+CPU SpMV	0.093763
+GPU Alloc	0.319971
+GPU SpMV	0.039292
+GPU ELL SpMV	0.064430
+Store		0.031063
+>>> EXIT CODE (2): 0 <<<
+>>> THREADS PER BLOCK: 4 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 5.380083
+  Pinned Device to Host bandwidth (GB/s): 18.010386
+  Pinned Device to Host bandwidth (GB/s): 16.860981
+  Pinned Device to Host bandwidth (GB/s): 12.000576
+  Exec time (per itr): 0.00033831 s
+  Pinned Host to Device bandwidth (GB/s): 1.889249
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.047818
+  Pinned Device to Host bandwidth (GB/s): 18.351056
+  Pinned Device to Host bandwidth (GB/s): 12.168940
+  Exec time (per itr): 0.00067047 s
+  Pinned Host to Device bandwidth (GB/s): 1.665182
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.815689e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.979891
+Convert		0.028839
+CPU SpMV	0.091543
+GPU Alloc	0.308553
+GPU SpMV	0.033853
+GPU ELL SpMV	0.067065
+Store		0.030662
+>>> EXIT CODE (4): 0 <<<
+>>> THREADS PER BLOCK: 8 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 5.221739
+  Pinned Device to Host bandwidth (GB/s): 18.132955
+  Pinned Device to Host bandwidth (GB/s): 16.852189
+  Pinned Device to Host bandwidth (GB/s): 11.836808
+  Exec time (per itr): 0.00023613 s
+  Pinned Host to Device bandwidth (GB/s): 1.934426
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.074603
+  Pinned Device to Host bandwidth (GB/s): 18.339450
+  Pinned Device to Host bandwidth (GB/s): 12.102907
+  Exec time (per itr): 0.00052474 s
+  Pinned Host to Device bandwidth (GB/s): 1.577523
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.803938e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.989947
+Convert		0.029188
+CPU SpMV	0.091444
+GPU Alloc	0.318986
+GPU SpMV	0.023635
+GPU ELL SpMV	0.052492
+Store		0.030845
+>>> EXIT CODE (8): 0 <<<
+>>> THREADS PER BLOCK: 16 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 4.697052
+  Pinned Device to Host bandwidth (GB/s): 18.023996
+  Pinned Device to Host bandwidth (GB/s): 18.535537
+  Pinned Device to Host bandwidth (GB/s): 11.890899
+  Exec time (per itr): 0.00015379 s
+  Pinned Host to Device bandwidth (GB/s): 1.443086
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.058522
+  Pinned Device to Host bandwidth (GB/s): 16.833851
+  Pinned Device to Host bandwidth (GB/s): 12.084172
+  Exec time (per itr): 0.00041560 s
+  Pinned Host to Device bandwidth (GB/s): 1.814803
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.822933e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.983452
+Convert		0.028579
+CPU SpMV	0.091493
+GPU Alloc	0.327191
+GPU SpMV	0.015403
+GPU ELL SpMV	0.041581
+Store		0.030525
+>>> EXIT CODE (16): 0 <<<
+>>> THREADS PER BLOCK: 32 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 5.357927
+  Pinned Device to Host bandwidth (GB/s): 18.007149
+  Pinned Device to Host bandwidth (GB/s): 18.669557
+  Pinned Device to Host bandwidth (GB/s): 11.854783
+  Exec time (per itr): 0.00011827 s
+  Pinned Host to Device bandwidth (GB/s): 1.887193
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.045142
+  Pinned Device to Host bandwidth (GB/s): 18.475225
+  Pinned Device to Host bandwidth (GB/s): 11.818887
+  Exec time (per itr): 0.00050615 s
+  Pinned Host to Device bandwidth (GB/s): 1.934186
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.830217e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.982977
+Convert		0.028044
+CPU SpMV	0.091557
+GPU Alloc	0.319043
+GPU SpMV	0.011850
+GPU ELL SpMV	0.050635
+Store		0.030583
+>>> EXIT CODE (32): 0 <<<
+>>> THREADS PER BLOCK: 64 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 5.335954
+  Pinned Device to Host bandwidth (GB/s): 18.072767
+  Pinned Device to Host bandwidth (GB/s): 19.553170
+  Pinned Device to Host bandwidth (GB/s): 12.235697
+  Exec time (per itr): 0.00010047 s
+  Pinned Host to Device bandwidth (GB/s): 1.757203
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.111699
+  Pinned Device to Host bandwidth (GB/s): 19.041130
+  Pinned Device to Host bandwidth (GB/s): 12.084172
+  Exec time (per itr): 0.00043856 s
+  Pinned Host to Device bandwidth (GB/s): 1.935625
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.768525e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.982616
+Convert		0.029213
+CPU SpMV	0.091682
+GPU Alloc	0.327044
+GPU SpMV	0.010071
+GPU ELL SpMV	0.043877
+Store		0.030433
+>>> EXIT CODE (64): 0 <<<
+>>> THREADS PER BLOCK: 128 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 4.836741
+  Pinned Device to Host bandwidth (GB/s): 18.077332
+  Pinned Device to Host bandwidth (GB/s): 18.445102
+  Pinned Device to Host bandwidth (GB/s): 11.747743
+  Exec time (per itr): 0.00017272 s
+  Pinned Host to Device bandwidth (GB/s): 1.767548
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.098243
+  Pinned Device to Host bandwidth (GB/s): 18.488127
+  Pinned Device to Host bandwidth (GB/s): 11.890899
+  Exec time (per itr): 0.00056422 s
+  Pinned Host to Device bandwidth (GB/s): 1.905388
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.769595e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.979450
+Convert		0.028210
+CPU SpMV	0.091365
+GPU Alloc	0.322917
+GPU SpMV	0.017296
+GPU ELL SpMV	0.056443
+Store		0.031219
+>>> EXIT CODE (128): 0 <<<
+>>> THREADS PER BLOCK: 256 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 5.409910
+  Pinned Device to Host bandwidth (GB/s): 18.106082
+  Pinned Device to Host bandwidth (GB/s): 18.972555
+  Pinned Device to Host bandwidth (GB/s): 12.500201
+  Exec time (per itr): 0.00027094 s
+  Pinned Host to Device bandwidth (GB/s): 1.873155
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.093403
+  Pinned Device to Host bandwidth (GB/s): 18.940440
+  Pinned Device to Host bandwidth (GB/s): 12.197461
+  Exec time (per itr): 0.00050474 s
+  Pinned Host to Device bandwidth (GB/s): 1.926786
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.769595e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.980244
+Convert		0.029561
+CPU SpMV	0.090167
+GPU Alloc	0.325700
+GPU SpMV	0.027115
+GPU ELL SpMV	0.050493
+Store		0.030419
+>>> EXIT CODE (256): 0 <<<
+>>> THREADS PER BLOCK: 512 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 4.685774
+  Pinned Device to Host bandwidth (GB/s): 18.057131
+  Pinned Device to Host bandwidth (GB/s): 18.615094
+  Pinned Device to Host bandwidth (GB/s): 11.651306
+  Exec time (per itr): 0.00067441 s
+  Pinned Host to Device bandwidth (GB/s): 1.863986
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.030716
+  Pinned Device to Host bandwidth (GB/s): 16.756027
+  Pinned Device to Host bandwidth (GB/s): 12.150000
+  Exec time (per itr): 0.00071137 s
+  Pinned Host to Device bandwidth (GB/s): 1.954281
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.769595e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.983790
+Convert		0.029357
+CPU SpMV	0.090317
+GPU Alloc	0.318236
+GPU SpMV	0.067461
+GPU ELL SpMV	0.071156
+Store		0.031096
+>>> EXIT CODE (512): 0 <<<
+>>> THREADS PER BLOCK: 1024 <<<
+-----------------------------------------------------
+Matrix name:     cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Converting COO to CSR...done
+Vector file name: cant/b.mtx ... file loaded
+Executing GPU CSR SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 4.888228
+  Pinned Device to Host bandwidth (GB/s): 18.040873
+  Pinned Device to Host bandwidth (GB/s): 16.747672
+  Pinned Device to Host bandwidth (GB/s): 11.854783
+  Exec time (per itr): 0.00147290 s
+  Pinned Host to Device bandwidth (GB/s): 1.760572
+Executing GPU ELL SpMV ... 
+  Pinned Device to Host bandwidth (GB/s): 18.092327
+  Pinned Device to Host bandwidth (GB/s): 19.219939
+  Pinned Device to Host bandwidth (GB/s): 12.381244
+  Exec time (per itr): 0.00122553 s
+  Pinned Host to Device bandwidth (GB/s): 1.921806
+Calculating CPU CSR SpMV ... done
+2-Norm between CPU and GPU answers: 1.769595e-10
+Result file name: ./myans.mtx ... file saved
+Module		Time
+Load		0.978404
+Convert		0.028658
+CPU SpMV	0.091330
+GPU Alloc	0.319691
+GPU SpMV	0.147305
+GPU ELL SpMV	0.122569
+Store		0.030780
+>>> EXIT CODE (1024): 0 <<<

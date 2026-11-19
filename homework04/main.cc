@@ -180,6 +180,7 @@ int main(int argc, char** argv)
     fprintf(stdout, "Result file name: %s ... ", resName);
     t0 = ReadTSC();
     store_result(resName, be, m);
+    // store_result(resName, bb, m);
     timer[STORE_TIME] += ElapsedTime(ReadTSC() - t0);
     fprintf(stdout, "file saved\n");
 
@@ -601,6 +602,30 @@ void convert_csr_to_ell(unsigned int* csr_row_ptr, unsigned int* csr_col_ind,
                         int* n_new)
 {
     // COMPLETE THIS FUNCTION
+    int row_max = 0;
+    #pragma omp parallel for reduction(max:row_max)
+    for (int i = 0; i < m; i++) {
+        int len = csr_row_ptr[i + 1] - csr_row_ptr[i];
+        if (len > row_max) {
+            row_max = len;
+        }
+    }
+    *n_new = row_max;
+    *ell_col_ind = (unsigned int*) calloc((size_t)m * row_max, sizeof(unsigned int));
+    *ell_vals = (double*) calloc((size_t)m * row_max, sizeof(double));
+    assert(*ell_col_ind && *ell_vals);
+
+    #pragma omp parallel for
+    for (int row = 0; row < m; row++) {
+        for (int i = csr_row_ptr[row], offset = 0; i < csr_row_ptr[row + 1]; i++, offset++) {
+            (*ell_col_ind)[offset * m + row] = csr_col_ind[i];
+            (*ell_vals)[offset * m + row] = csr_vals[i];
+        }
+    }
+
+    
+
+    
 }
 
 

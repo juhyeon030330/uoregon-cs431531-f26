@@ -1,17 +1,17 @@
-CC =  gcc
+CC = gcc
 CPP = g++
-NVCC =  /packages/cuda/11.2.0/bin/nvcc
+NVCC = /packages/cuda/12.4.1/bin/nvcc
 CCFLAGS = -O3 -fopenmp -lm -std=c++11
 CFLAGS += -O3 -fopenmp -lm -std=c11
 
-CUDA_INSTALL_PATH ?= /packages/cuda/11.2.0
-TOOLKIT_INSTALL_PATH ?= /packages/cuda/11.2.0/samples
+CUDA_INSTALL_PATH ?= /packages/cuda/12.4.1
+TOOLKIT_INSTALL_PATH ?= /packages/cuda/11.5.1/samples
 CUDA_LDFLAGS = -L$(CUDA_INSTALL_PATH)/lib64 -lcudart -lcurand -lcusolver
 NVCCFLAGS = -gencode arch=compute_80,code=sm_80 #--ptxas-options=-v
-NVCCINC += -I$(CUDA_INSTALL_PATH)/include 
+NVCCINC += -I$(CUDA_INSTALL_PATH)/include
 NVCCINC += -I$(TOOLKIT_INSTALL_PATH)/common/inc
 
-SRC  = $(notdir $(wildcard *.cc)) $(notdir $(wildcard *.cu)) $(notdir $(wildcard *.c))
+SRC = $(notdir $(wildcard *.cc)) $(notdir $(wildcard *.cu)) $(notdir $(wildcard *.c))
 
 OBJS = $(addsuffix .o, $(basename $(SRC)))
 EXEC = spmv
@@ -22,14 +22,13 @@ ${EXEC}: ${OBJS}
 	${CPP} ${CFLAGS} ${LDFLAGS} $^ -o $@ ${LIBS} ${CUDA_LDFLAGS}
 
 %.o : %.c
-	$(CC) ${CFLAGS} ${INC} -c $< -o $@ ${LIBS} ${CUDA_LD_FLAGS} ${NVCCINC}
+	$(CC) ${CFLAGS} ${INC} -c $< -o $@ ${LIBS} ${NVCCINC}
 
 %.o : %.cc
-	$(CPP) ${CCFLAGS} ${INC} -c $< -o $@ ${LIBS} ${CUDA_LD_FLAGS} ${NVCCINC}
+	$(CPP) ${CCFLAGS} ${INC} -c $< -o $@ ${LIBS} ${NVCCINC}
 
 %.o : %.cu
-	$(NVCC) ${NVCCCFLAGS} ${INC} -c $< -o $@ ${CUDA_LD_FLAGS} ${NVCCFLAGS} ${NVCCINC}
+	$(NVCC) ${NVCCFLAGS} ${INC} -c $< -o $@ ${NVCCINC}
 
 clean:
 	rm -f *.o *.d *~ *.a *.so *.s ${EXEC}
-

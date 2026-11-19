@@ -1,0 +1,119 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\captionsetup[table]{skip=4pt}
+\captionsetup[figure]{skip=4pt}
+
+\setlength{\columnsep}{0.3in}
+
+\title{\textbf{GPU Performance Analysis of CSR and ELL SpMV}}
+\author{Juhyeon Lee}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+In this report, we evaluate GPU implementations of Sparse Matrix-Vector Multiplication (SpMV) using two storage formats: \textbf{CSR} (Compressed Sparse Row) and \textbf{ELL} (ELLPACK). Benchmarks were executed on the University of Oregon Talapas HPC cluster using the $62451 \times 62451$ \texttt{cant/cant.mtx} sparse matrix. We compare the execution times of both GPU implementations over 100 iterations against a parallel OpenMP CPU reference baseline across varying block sizes.
+
+\section{Implementations \& Data Formats}
+\begin{enumerate}
+    \item \textbf{CSR SpMV Kernel (\texttt{spmv\_kernel}):} One thread block was assigned to compute the intermediate products for a row of the \texttt{cant} matrix. Those values where put into shared memory and was aggregated using the sequential addressing method to avoid bank conflicts.
+    \item \textbf{ELL SpMV Kernel (\texttt{spmv\_kernel\_ell}):} The indexing was a little different from the CSR Kernel but the code was mostly the same.
+    \item \textbf{CPU Reference Baseline (\texttt{spmv}):} This version used two OpenMP parallel loops: one to initialize the output vector to zero and another to compute each row's dot product. The partial sum was computed simply is a sequential manner.
+\end{enumerate}
+
+\section{Experimental Setup}
+The experiment was conducted on the Talapas HPC cluster by submitting a batch job. It ran 100 iterations of the SpMV. Thread sizes where scaled from 1 to 1024 for every power of 2's. The CPU SpMV was done with 8 threads to provide a baseline execution time.
+
+
+
+
+\section{Results}
+CSR kernel performed better than the Ell kernel for most of the thread numbers that was tried. At 1 thread per block, The the ell kernel wasn't able to beat the 8 core CPU execution while the CSR kernel was already about twice as fast than the CPU version. As the number of threads increased up to 64 threads, the CSR kernel showed a speed up at every new thread number. However, the Ell kernel did show a downward movement of graph for the execution time, but it wasn't as a nice curve as the CSR kernel. The best performance for this experiment happened at 64 threads per block with the CSR kernel. It was able to complete 100 iterations of SpMV with the cant matrix in 0.010071 seconds. This means it achieved approximately a 9 times speedup compared to the baseline. However, the CPU baseline code only operated on 8 threads and it wasn't a heavily optimized version, so considering that, the speedup might be lower than 9 times. After the CSR kernel achieved its peak speedup at 64 threads, as the number of threads increased, the performance started going down. At 1024 threads, both kernels were now worse than the base line CPU version, and ironically, this was the first time the Ell kernel beat the CSR kernel. 
+
+\section{Conclusion}
+I thought the GPU would perform better with the Ell format, since I heard one of the reasons why this format was created was for better performance on the GPU. But to my surprise, in my experiment, the CSR version performed better for every input except for one. The cause might be from me having done something suboptimal maybe with the indexing when referencing the ELL format in the kernel. But still, the experiment showed a performance boost up to 64 threads, and it was able to perform better than the 8 openMP thread CPU code, for most of the inputs. 
+
+
+\begin{table}[H]
+\centering
+\caption{SpMV Execution Time for 100 Iterations (s)}
+\label{tab:gpu_spmv}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c r r r}
+\toprule
+\textbf{Threads} & \textbf{CPU (s)} & \textbf{CSR (s)} & \textbf{ELL (s)} \\
+\midrule
+1    & 0.091938 & 0.055762 & 0.118970 \\
+2    & 0.093763 & 0.039292 & 0.064430 \\
+4    & 0.091543 & 0.033853 & 0.067065 \\
+8    & 0.091444 & 0.023635 & 0.052492 \\
+16   & 0.091493 & 0.015403 & 0.041581 \\
+32   & 0.091557 & 0.011850 & 0.050635 \\
+\textbf{64} & \textbf{0.091682} & \textbf{0.010071} & \textbf{0.043877} \\
+128  & 0.091365 & 0.017296 & 0.056443 \\
+256  & 0.090167 & 0.027115 & 0.050493 \\
+512  & 0.090317 & 0.067461 & 0.071156 \\
+1024 & 0.091330 & 0.147305 & 0.122569 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+      width=\linewidth,
+      height=5.6cm,
+      xlabel={Threads per Block},
+      ylabel={Execution Time for 100 Iters (s)},
+      xmode=log,
+      log basis x={2},
+      xtick={1,2,4,8,16,32,64,128,256,512,1024},
+      xticklabels={1,2,4,8,16,32,64,128,256,512,1024},
+      xticklabel style={font=\scriptsize, rotate=45, anchor=east},
+      yticklabel style={font=\scriptsize},
+      ymin=0,
+      ymax=0.165,
+      grid=major,
+      grid style={dashed, gray!30},
+      legend pos=north west,
+      legend style={font=\scriptsize}
+  ]
+    \addplot[dashed, thick, color=gray!80!black] coordinates {
+      (1, 0.0915) (1024, 0.0915)
+    };
+    \addlegendentry{CPU Baseline ($\approx 0.0915$\,s)}
+
+    \addplot[mark=square*, thick, color=blue!75!black] coordinates {
+      (1, 0.055762) (2, 0.039292) (4, 0.033853) (8, 0.023635)
+      (16, 0.015403) (32, 0.011850) (64, 0.010071) (128, 0.017296)
+      (256, 0.027115) (512, 0.067461) (1024, 0.147305)
+    };
+    \addlegendentry{CSR SpMV}
+
+    \addplot[mark=triangle*, thick, color=red!75!black] coordinates {
+      (1, 0.118970) (2, 0.064430) (4, 0.067065) (8, 0.052492)
+      (16, 0.041581) (32, 0.050635) (64, 0.043877) (128, 0.056443)
+      (256, 0.050493) (512, 0.071156) (1024, 0.122569)
+    };
+    \addlegendentry{ELL SpMV}
+  \end{axis}
+  \end{tikzpicture}
+  \caption{CSR and ELL SpMV execution time across 100 iterations compared against the parallel CPU baseline.}
+  \label{fig:gpu_spmv}
+\end{figure}
+
+\end{document}
