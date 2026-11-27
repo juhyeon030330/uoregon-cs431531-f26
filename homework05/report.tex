@@ -1,0 +1,145 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{letterpaper, margin=0.85in}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{pgfplots}
+\usepackage{parskip}
+\pgfplotsset{compat=1.18}
+
+\captionsetup[table]{skip=4pt}
+\captionsetup[figure]{skip=4pt}
+
+\setlength{\columnsep}{0.28in}
+
+\title{\textbf{COO SpMV Compute Scaling Across MPI Configurations}}
+\author{Juhyeon Lee}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+This report focuses specifically on \texttt{COO SpMV} computation time across different MPI and thread configurations on the University of Oregon Talapas HPC cluster. Benchmarks were run on the $62451 \times 62451$ \texttt{cant/cant.mtx} matrix expanded to $4{,}007{,}383$ non-zeros with input vector \texttt{cant/b.mtx}. We examine how varying node count, tasks per node, and CPUs per task affects \texttt{COO SpMV} execution time.
+
+\section{Experimental Setup}
+Experiment conducted with \texttt{gcc/13.1.0} and \texttt{openmpi/4.1.6}). Executed 20 combinations of $(\text{nodes}, \text{ntasks-per-node}, \text{cpus-per-task})$ such that the product of those three are one of $\{1, 2, 4, 8\}$ excluding $8,1,1$ and including an additional $(4,1,28)$. The process of rank 0 broadcasts data and scatters arrays into segments to all the other ranks, in order to process in parallel. 
+
+
+\section{Results}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+      width=\linewidth,
+      height=4.8cm,
+      xlabel={MPI Ranks},
+      ylabel={COO SpMV Time (s)},
+      xtick={1,2,4,8},
+      xticklabels={1,2,4,8},
+      ymin=0,
+      ymax=0.036,
+      grid=major,
+      grid style={dashed, gray!30},
+      ticklabel style={font=\scriptsize},
+      label style={font=\footnotesize}
+  ]
+    \addplot[only marks, mark=*, color=blue!75!black] coordinates {
+      (1, 0.030855) (1, 0.031069) (1, 0.031104) (1, 0.031267)
+      (2, 0.015545) (2, 0.015627) (2, 0.015672) (2, 0.015620)
+      (2, 0.015829) (2, 0.015890)
+      (4, 0.007961) (4, 0.009887) (4, 0.007921) (4, 0.004378)
+      (4, 0.004418) (4, 0.004253) (4, 0.002188)
+      (8, 0.004324) (8, 0.004147) (8, 0.004435)
+    };
+  \end{axis}
+  \end{tikzpicture}
+  \caption{\texttt{COO SpMV} time grouped by total MPI ranks.}
+  \label{fig:coo_by_ranks}
+\end{figure}
+
+The lowest dot in rank 4 in the graph is run 20 which uses a total of 112 cpu cores while others use 4 less than or equal to 8 cores. Comparing run 20 with the other results seemed a little unfair so in the paragraph below we excluded run 20 from consideration. We expected the total number of cpu cores used will be a defining factor for the execution time, but seeing case 11, 12, and 15 from Figure 2 shown below, it seems that some of them were similar or worse than the results from run 1 to 10 which were configurations that used less than 1 2 or 4 cpu cores in total. However, the number of total ranks used seemed to show a meaningful result. The graph above shows that the execution time decreases as the number of the ranks used increased even though the number of nodes used and the OpenMP threads for each task was configured differently across the runs.  
+
+\begin{table}[H]
+\centering
+\caption{\texttt{COO SpMV} Execution Time Across All 20 Configurations.}
+\label{tab:coo_spmv}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{r c c c r r}
+\toprule
+\textbf{Run} & \textbf{Nodes} & \textbf{Tasks} & \textbf{CPUs} & \textbf{Ranks} & \textbf{COO SpMV} \\
+\midrule
+1  & 1 & 1 & 1  & 1 & 0.030855 \\
+2  & 1 & 1 & 2  & 1 & 0.031069 \\
+3  & 1 & 2 & 1  & 2 & 0.015545 \\
+4  & 2 & 1 & 1  & 2 & 0.015627 \\
+5  & 1 & 1 & 4  & 1 & 0.031104 \\
+6  & 1 & 2 & 2  & 2 & 0.015672 \\
+7  & 1 & 4 & 1  & 4 & 0.007961 \\
+8  & 2 & 1 & 2  & 2 & 0.015620 \\
+9  & 2 & 2 & 1  & 4 & 0.009887 \\
+10 & 4 & 1 & 1  & 4 & 0.007921 \\
+11 & 1 & 1 & 8  & 1 & 0.031267 \\
+12 & 1 & 2 & 4  & 2 & 0.015829 \\
+13 & 1 & 4 & 2  & 4 & 0.004378 \\
+14 & 1 & 8 & 1  & 8 & 0.004324 \\
+15 & 2 & 1 & 4  & 2 & 0.015890 \\
+16 & 2 & 2 & 2  & 4 & 0.004418 \\
+17 & 2 & 4 & 1  & 8 & 0.004147 \\
+18 & 4 & 1 & 2  & 4 & 0.004253 \\
+19 & 4 & 2 & 1  & 8 & 0.004435 \\
+20 & 4 & 1 & 28 & 4 & 0.002188 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+      width=\linewidth,
+      height=4.8cm,
+      xlabel={Run Index (1--20)},
+      ylabel={COO SpMV Time (s)},
+      xmin=1,
+      xmax=20,
+      xtick={1,5,10,15,20},
+      ymin=0,
+      ymax=0.036,
+      grid=major,
+      grid style={dashed, gray!30},
+      ticklabel style={font=\scriptsize},
+      label style={font=\footnotesize}
+  ]
+    \addplot[mark=*, mark size=1.5pt, thick, color=teal!80!black] coordinates {
+      (1, 0.030855) (2, 0.031069) (3, 0.015545) (4, 0.015627)
+      (5, 0.031104) (6, 0.015672) (7, 0.007961) (8, 0.015620)
+      (9, 0.009887) (10, 0.007921) (11, 0.031267) (12, 0.015829)
+      (13, 0.004378) (14, 0.004324) (15, 0.015890) (16, 0.004418)
+      (17, 0.004147) (18, 0.004253) (19, 0.004435) (20, 0.002188)
+    };
+  \end{axis}
+  \end{tikzpicture}
+  \caption{\texttt{COO SpMV} time across all 20 sweep configurations in run order.}
+  \label{fig:coo_by_run}
+\end{figure}
+
+
+The table lists COO SpMV execution time for all the runs that were done. The three different variables are the total number of nodes, the number of tasks per node, and the number CPU cores used per each task. If we multiply all three of these we get the total number of CPU cores used to run the program. Run number 1 to 10 are those with a total of 4 cpu cores. Run through 11 to 19 are those with 8 total cpu cores used. Run 20 was added as a special case. Figure 1 is just a graphical representation to help see the table visually. 
+
+
+Here we the discuss best and worse execution time. Here we also exclude run 20 for a moment. The worst results were observed at run 1, 2, 5, 11 and the results all took more than 0.03 seconds. For these four runs, Nodes and Tasks per Node were all set as 1 and the number of OpenMP threads were set differently as 1, 2, 4, 8. I was suspicious about the result and went on to print omp\_get\_max\_threads() inside the spmv\_coo function. And it showed 8 threads correctly in the test run I ran with configuration (1, 1, 8). From this result I conclude that it is better to utilize MPI ranks along with OpenMP threads rather than only relying on OpenMP. The best results were observed at run 13, 14, 16, 17, 18, 19. They all finished the calculation in about 0.0041 to 00044 seconds. Some of them used ranks and OpenMP threads together and some only used ranks. But all of them used a total of 8 cpu cores in their execution. And none of them used only OpenMP threads as discussed before as the worst cases. The best case among the best cases was observed in run 17 where it took 0.004147 seconds with configuration (2, 4, 1). It used 2 nodes and 4 tasks for each node and did not utilize OpenMP for each of the processes. 
+
+Finally including run 20 in the analysis, the absolute best case was run 20 with configuration (4, 1, 28). It used a lot of CPU cores compared to the other cases and was able to hit an execution time of 0.002188. This is about 14 times better than the baseline result seen from run 1.
+
+\section{Conclusion}
+To get the best performance we should mix MPI ranks and OpenMP threads well and adequately.
+
+\end{document}

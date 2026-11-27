@@ -1,0 +1,38 @@
+#!/bin/bash
+
+module purge
+module load gcc/13.1.0
+module load openmpi/4.1.6
+make
+
+CASES=(
+  "1 1 1"
+  "1 1 2"
+  "1 2 1"
+  "2 1 1"
+  "1 1 4"
+  "1 2 2"
+  "1 4 1"
+  "2 1 2"
+  "2 2 1"
+  "4 1 1"
+  "1 1 8"
+  "1 2 4"
+  "1 4 2"
+  "1 8 1"
+  "2 1 4"
+  "2 2 2"
+  "2 4 1"
+  "4 1 2"
+  "4 2 1"
+  "4 1 28"
+)
+
+for cfg in "${CASES[@]}"; do
+  read -r nodes ntasks cpus <<< "$cfg"
+  ranks=$((nodes * ntasks))
+  export OMP_NUM_THREADS="$cpus"
+  echo "=== nodes=${nodes} ntasks-per-node=${ntasks} cpus-per-task=${cpus} (total_ranks=${ranks}, omp_threads=${cpus}) ==="
+  mpirun --oversubscribe -np "$ranks" ./spmv cant/cant.mtx cant/b.mtx ./ans.mtx
+  echo "Exit status: $?"
+done
